@@ -8,9 +8,13 @@ In order to identify what has changed, it helps categorizing data sets in:
 *   **Mutable**: Data is _appended_ but also _modified_
 
 ### CDC on immutable data sets
-Data in an immutable data set is ordered (clustered) naturally by the timestamp at which data is appended. Depending on the data system it might even provide a monotonically increasing offset which improves on the timestamp by guaranteeing uniqueness.
+Data in an immutable data set is ordered (clustered) naturally by the timestamp at which data is appended. Depending on the data system it might even provide a monotonically increasing offset which improves on the timestamp by guaranteeing uniqueness. Uniqueness helps us by removing the possibility of duplicates.
 
 #### Requirements
-*   Every datum in the data set contains a notion of unique offset/timestamp
-*   Data set can be queried from a given unique offset/timestamp
-*   Data set can be queried sorted by such unique offset/timestamp
+*   Every datum in the data set contains a notion of _unique offset/timestamp_
+*   Data set can be queried from a given _unique offset/timestamp_
+*   Data set can be queried sorted by such _unique offset/timestamp_
+
+All our connector needs to implement CDC on such dataset is:
+*   Keep track of what was the last _unique offset/timestamp_ delivered to Kafka
+*   Feed such last _unique offset/timestamp_ delivered into the next HTTP request
