@@ -1,1 +1,1 @@
-Moved to [docs/Change_Data_Capture.md](https://github.com/castorm/kafka-connect-http/docs/Change_Data_Capture.md)
+Moved to [docs/Change_Data_Capture.md](https://github.com/castorm/kafka-connect-http/blob/master/docs/Change_Data_Capture.md)
