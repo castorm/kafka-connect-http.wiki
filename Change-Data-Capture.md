@@ -14,12 +14,16 @@ Data in an immutable data set is ordered (clustered) naturally by the timestamp 
 
 Uniqueness helps us by removing the possibility of retrieving duplicates. Timestamp alone wouldn't avoid that.
 
+Performance of this kind of read access pattern to immutable datasets is usually better as it means reading sequentially, which benefits from data locality.
+
 ***
 
 ### CDC on mutable data sets
 If we were to naively use the same strategy as with immutable data sets, we'd discover that datums that were already read have been mutated without us noticing. This is why creation timestamp or a monotonically increasing offset, alone, wouldn't be enough to identify changes.
 
 Instead, we need a way to sort the data the way it was updated. The problem is, like we said before, timestamps alone are usually not unique, hence not enough to prevent duplicates. Fortunately, there are some things we can do about it, they are covered under [Deduplication](https://github.com/castorm/kafka-connect-http/wiki/Deduplication).
+
+Performance of this kind of read access pattern to mutable datasets is usually not as good as it means random reads. However it might still be good enough when with the aid of optimization mechanisms for traversing datasets sorted by update timestamps, e.g. indexes.
 
 ***
 
