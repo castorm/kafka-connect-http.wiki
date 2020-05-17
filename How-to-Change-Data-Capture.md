@@ -16,5 +16,6 @@ Data in an immutable data set is ordered (clustered) naturally by the timestamp 
 *   Data set can be queried sorted by such _unique offset/timestamp_
 
 All our connector needs to implement CDC on such dataset is:
+*   Extract the last _unique offset/timestamp_ from the HTTP response
 *   Keep track of what was the last _unique offset/timestamp_ delivered to Kafka
-*   Feed such last _unique offset/timestamp_ delivered into the next HTTP request
+*   Feed such last delivered _unique offset/timestamp_ into the next HTTP request
